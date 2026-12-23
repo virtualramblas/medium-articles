@@ -1,0 +1,59 @@
+<mxGraphModel dx="768" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="860" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;GANDALF: Capacity-Aware KV Cache Management&lt;/b&gt;&lt;br&gt;&lt;i&gt;Wearout Reduction via Heterogeneous Reuse Gating&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontFamily=Comic Sans MS;sketch=1;fontColor=#263238;" parent="1" vertex="1">
+      <mxGeometry x="250" y="30" width="500" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="input_kv" value="&lt;b&gt;Generated KV Cache&lt;/b&gt;&lt;br&gt;Hybrid LLM Attention&lt;br&gt;&lt;i&gt;(Full + Linear/Sparse)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#e1f5fe;strokeColor=#0288d1;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="80" y="130" width="200" height="85" as="geometry"/>
+    </mxCell>
+    <mxCell id="dram" value="&lt;b&gt;L1 Tier: CPU DRAM&lt;/b&gt;&lt;br&gt;Initial cache admission&lt;br&gt;&lt;i&gt;(Zero endurance penalty)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#fff9c4;strokeColor=#fbc02d;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="380" y="130" width="220" height="85" as="geometry"/>
+    </mxCell>
+    <mxCell id="cond_full" value="&lt;b&gt;Is DRAM&lt;br&gt;Full?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#ffe0b2;strokeColor=#fb8c00;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="415" y="270" width="150" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="keep_dram" value="&lt;b&gt;Keep in DRAM&lt;/b&gt;&lt;br&gt;Active session serving&lt;br&gt;&lt;i&gt;Instant memory hit&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#e8f5e9;strokeColor=#43a047;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="690" y="280" width="200" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="gandalf_gate" value="&lt;b&gt;Gandalf Gate Engine&lt;/b&gt;&lt;br&gt;Evaluate Reuse vs. Cost&lt;br&gt;&lt;i&gt;C_drop vs. C_move (SSD write)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#ede7f6;strokeColor=#7e57c2;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="375" y="430" width="230" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="drop_cache" value="&lt;b&gt;Drop from DRAM&lt;/b&gt;&lt;br&gt;• Linear/Sparse attention states&lt;br&gt;• Single-round lifespan&lt;br&gt;&lt;b&gt;Benefit:&lt;/b&gt; Eliminates SSD wearout" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#ffebee;strokeColor=#e53935;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="110" y="580" width="240" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="move_ssd" value="&lt;b&gt;L2 Tier: NVMe SSD&lt;/b&gt;&lt;br&gt;• Full-attention KV caches&lt;br&gt;• Long-lived, multi-round reuse&lt;br&gt;&lt;b&gt;Benefit:&lt;/b&gt; Maximizes hit rate" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#e8f5e9;strokeColor=#43a047;strokeWidth=2;fontFamily=Comic Sans MS;fontSize=12;" parent="1" vertex="1">
+      <mxGeometry x="630" y="580" width="240" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="takeaway" value="&lt;b&gt;Key Takeaway:&lt;/b&gt; Gandalf achieves a &lt;b&gt;7.3× SSD lifetime extension&lt;/b&gt; with minimal hit-rate impact by filtering write-intensive, low-reuse linear states." style="rounded=1;whiteSpace=wrap;html=1;sketch=1;curveFitting=1;jiggle=1;fillColor=#fffde7;strokeColor=#fbc02d;strokeWidth=1;dashed=1;fontFamily=Comic Sans MS;fontSize=11;align=center;" parent="1" vertex="1">
+      <mxGeometry x="110" y="730" width="760" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge1" value="Admission" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#37474f;fontFamily=Comic Sans MS;fontSize=11;" parent="1" source="input_kv" target="dram" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#37474f;" parent="1" source="dram" target="cond_full" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge3" value="No (Capacity OK)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#2e7d32;fontFamily=Comic Sans MS;fontSize=11;" parent="1" source="cond_full" target="keep_dram" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge4" value="Yes (Eviction Needed)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#c62828;fontFamily=Comic Sans MS;fontSize=11;" parent="1" source="cond_full" target="gandalf_gate" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge5" value="Low Reuse / Linear Layer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#d32f2f;fontFamily=Comic Sans MS;fontSize=11;" parent="1" source="gandalf_gate" target="drop_cache" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="230" y="475"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="edge6" value="High Reuse / Full Layer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sketch=1;strokeWidth=2;strokeColor=#2e7d32;fontFamily=Comic Sans MS;fontSize=11;" parent="1" source="gandalf_gate" target="move_ssd" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="750" y="475"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>
